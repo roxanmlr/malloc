@@ -30,6 +30,10 @@
 #error "N_LARGES_BY_BLOCK must be superior or equal to " N_ZONE
 #endif
 
+/*
+ *
+ */
+
 typedef unsigned char byte_t;
 typedef enum e_zone_type { INVALID, TINY, SMALL, LARGE } zone_type_t;
 
@@ -47,28 +51,28 @@ typedef struct zone_s {
 } zone_t;
 
 /*
+ * large_t is a header placed on top of each large allocation
+ */
+typedef struct large_s {
+  struct large_s *next;
+  byte_t is_used;
+  size_t siz;
+} large_t;
+/*
  * global struct used to manage all allocations
  */
 typedef struct arena_s {
   size_t page_size;
   zone_t *tiny;
   zone_t *small;
-  zone_t *large;
+  large_t *large;
 } arena_t;
-
-/*
- * large_t is a header placed on top of each large allocation
- */
-typedef struct large_s {
-  byte_t is_free;
-  size_t siz;
-} large_t;
 
 /*
  * small_t is a header placed on top of each tiny and small allocation
  */
 typedef struct small_s {
-  byte_t is_free;
+  byte_t is_used;
   byte_t siz;
 } small_t;
 

@@ -32,7 +32,12 @@ re: fclean all
 TEST_LDFLAGS = -Wall -Wextra -Werror -Wno-error=free-nonheap-object -g
 TEST_CFLAGS = -Wall -Wextra -Werror  -g
 
-play: play1 play2
+play: play0 play1 play2
+play0: test0
+test0: test1.c | libft_malloc.so
+	$(CC) -g  $^ -L. -lft_malloc -Wl,-rpath,'$$ORIGIN' -o test0
+mult: test0
+	./test0 2>&1 | cut -d ' ' -f 8 | sort | uniq
 play1: test1 $(NAME)
 	LD_LIBRARY_PATH=. LD_PRELOAD=libft_malloc.so ./test1
 play2: test2
@@ -44,7 +49,7 @@ test2: test2.c
 test_clean:
 	rm -f test*.o
 test_fclean: test_clean
-	rm -f test{1..10}
+	rm -f test{0..10}
 test_re: test_fclean play
 
 ffclean: fclean test_fclean
