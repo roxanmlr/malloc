@@ -7,7 +7,7 @@ CC			= cc
 CFLAGS			= -Wall -Wextra -Werror -fpic -g
 LDFLAGS			= -shared -g
 
-MALLOC_SOURCES		= malloc.c
+MALLOC_SOURCES		= malloc.c realloc.c free.c libft/ft_memset.c libft/ft_memmove.c libft/ft_putstr_fd.c libft/ft_putnbr_fd.c
 MALLOC_HEADERS		= malloc.h
 MALLOC_OBJECTS		= $(patsubst %.c,%.o,$(MALLOC_SOURCES))
 

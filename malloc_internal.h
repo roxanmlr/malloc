@@ -1,5 +1,9 @@
 #ifndef MALLOC_INTERNAL_H
 #define MALLOC_INTERNAL_H
+#include "libft/libft.h"
+#include "malloc.h"
+#include <stdio.h>
+// #define fprintf(...)
 #include <sys/mman.h>
 #include <sys/resource.h>
 #include <unistd.h>
@@ -76,4 +80,5 @@ typedef struct small_s {
   byte_t siz;
 } small_t;
 
+extern arena_t global_arena;
 #endif
