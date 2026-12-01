@@ -76,8 +76,9 @@ typedef struct arena_s {
  * small_t is a header placed on top of each tiny and small allocation
  */
 typedef struct small_s {
+  ptrdiff_t next;
   byte_t is_used;
-  byte_t siz;
+  size_t siz;
 } small_t;
 
 extern arena_t global_arena;

@@ -4,10 +4,10 @@ endif
 NAME			= libft_malloc.so
 NAME_HOST		= libft_malloc_$(HOSTTYPE).so
 CC			= cc
-CFLAGS			= -Wall -Wextra -Werror -fpic -g
+CFLAGS			= -Wall -Wextra -Werror -g
 LDFLAGS			= -shared -g
-
-MALLOC_SOURCES		= malloc.c realloc.c free.c libft/ft_memset.c libft/ft_memmove.c libft/ft_putstr_fd.c libft/ft_putnbr_fd.c
+LIBFT_HELPER		= libft/ft_memset.c libft/ft_memmove.c libft/ft_putstr_fd.c libft/ft_putnbr_fd.c libft/ft_putchar_fd.c libft/ft_strlen.c libft/ft_puthex_fd.c
+MALLOC_SOURCES		= malloc.c realloc.c free.c show_alloc_mem.c $(LIBFT_HELPER)
 MALLOC_HEADERS		= malloc.h
 MALLOC_OBJECTS		= $(patsubst %.c,%.o,$(MALLOC_SOURCES))
 
@@ -19,8 +19,8 @@ $(NAME): $(NAME_HOST)
 $(NAME_HOST): $(MALLOC_OBJECTS)
 	$(CC) $(LDFLAGS)  $^ -o $@
 
-%.o : %.c
-	$(CC) $(CFLAGS) -c $^ -o $@
+$(MALLOC_OBJECTS):%.o : %.c
+	$(CC) $(CFLAGS) -fpic -c $^ -o $@
 clean:
 	rm -f $(MALLOC_OBJECTS)
 fclean: clean
@@ -34,7 +34,7 @@ TEST_CFLAGS = -Wall -Wextra -Werror  -g
 
 play: play0 play1 play2
 play0: test0
-test0: test1.c | libft_malloc.so
+test0: test0.c | libft_malloc.so
 	$(CC) -g  $^ -L. -lft_malloc -Wl,-rpath,'$$ORIGIN' -o test0
 mult: test0
 	./test0 2>&1 | cut -d ' ' -f 8 | sort | uniq

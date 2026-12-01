@@ -65,12 +65,42 @@ static void *allocate_tiny_small(const size_t siz, zone_t **p_zone) {
       ret = (ret / DEFAULT_ALIGN + 1) * DEFAULT_ALIGN;
     if (ret + (ptrdiff_t)siz < zone->cap) {
       zone->len = ret + (ptrdiff_t)siz;
-      small_t i = {.is_used = 1, .siz = (byte_t)siz};
-      ft_memmove((void *)(ret - sizeof(i)), &i, sizeof(i));
+      small_t head_data = {.is_used = 1, .siz = siz};
+      ptrdiff_t head = ret - sizeof(small_t);
+      ft_memmove((void *)head, &head_data, sizeof(small_t));
+      if (!zone->first)
+        zone->first = head;
+      else {
+        ptrdiff_t cur = zone->first;
+        while (cur < zone->len) {
+          ptrdiff_t b = cur;
+          small_t p = {};
+          ft_memmove(&p, (void *)cur, sizeof(small_t));
+          /*je parcours jusqu'au dernier*/
+          if (!p.next) /*dernier*/ {
+            if (cur < head) { /*le dernier est avant head*/
+              p.next = head;
+              ft_memmove((void *)cur, &p, sizeof(small_t));
+              break;
+            } else if (cur > head) { /*le dernier est apres head*/
+              small_t i = {};
+              ft_memmove(&i, (void *)head, sizeof(small_t));
+              i.next = cur;
+              break;
+            }
+            /*TODO: head le dernier*/
+            head_data.next = 0;
+            ft_memmove((void *)head, &head_data, sizeof(small_t));
+            break;
+          }
+          if (b >= p.next) /* pas de recul*/
+            break;
+          cur = p.next; /* avancer */
+        }
+      }
       return (void *)ret;
     }
     if (!zone->next) {
-      fprintf(stderr, "New pages\n");
       zone->next = zone_new(zone->ztyp);
       if (!zone->next)
         return NULL;
