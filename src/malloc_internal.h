@@ -2,8 +2,6 @@
 #define MALLOC_INTERNAL_H
 #include "libft/libft.h"
 #include "malloc.h"
-#include <stdio.h>
-// #define fprintf(...)
 #include <sys/mman.h>
 #include <sys/resource.h>
 #include <unistd.h>

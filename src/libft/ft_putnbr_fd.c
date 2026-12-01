@@ -33,12 +33,3 @@ void	ft_putnbr_fd(int n, int fd)
 		ft_putnbr_fd_helper((int)(lnb / 10), fd);
 	ft_putchar_fd((char)(lnb % 10) + '0', fd);
 }
-/*
-#include <stdio.h>
-
-int	main(int argc, char **argv)
-{
-	(void) argc;
-	(void) argv;
-	ft_putnbr_fd(333, 1);		
-}*/

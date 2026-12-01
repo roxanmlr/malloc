@@ -34,3 +34,5 @@ re: fclean all
 
 test0.elf: test/test0.c
 	$(CC) $^ -L. -lft_malloc -Wl,-rpath,'$$ORIGIN' -o $@
+f:
+	find . -type f \( -name "*.c" -o -name "*.h" \) -not -path './$(LIBFT_DIR)*' -not -path './.git/*' -exec clang-format -i {} +
