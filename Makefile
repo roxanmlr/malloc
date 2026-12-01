@@ -33,6 +33,6 @@ re: fclean all
 .PHONY: all clean fclean re
 
 test0.elf: test/test0.c
-	$(CC) $^ -L. -lft_malloc -Wl,-rpath,'$$ORIGIN' -o $@
+	$(CC) $^ -L. -lft_malloc -Wl,-rpath,'$$ORIGIN' -g -Wall -Wextra -Werror -o $@
 f:
 	find . -type f \( -name "*.c" -o -name "*.h" \) -not -path './$(LIBFT_DIR)*' -not -path './.git/*' -exec clang-format -i {} +

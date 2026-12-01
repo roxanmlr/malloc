@@ -10,7 +10,7 @@ int main(int argc, char **argv) {
   for (int i = 1; i < argc; i++) {
     void *a = malloc(atoi(argv[i]));
     if (!a) {
-      fprintf(stderr, "malloc of %d = nil\n", argv[i]);
+      fprintf(stderr, "malloc of %d = nil\n", atoi(argv[i]));
       continue;
     }
     for (int j = 0; j < i; j++)
