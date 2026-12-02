@@ -53,7 +53,7 @@ static void resize_arena() {}
 void free(void *ptr) {
   if (!ptr)
     return;
-  while (1) {
+  {
     size_t al = (sizeof(large_t) / DEFAULT_ALIGN +
                  !!(sizeof(large_t) % DEFAULT_ALIGN)) *
                 DEFAULT_ALIGN;
@@ -69,6 +69,7 @@ void free(void *ptr) {
       if ((ptrdiff_t)cur <= p &&
           p < (ptrdiff_t)cur + (ptrdiff_t)(al + cur->siz))
         voluntarily_crash();
+      cur = cur->next;
     }
   }
   if (!set_free(ptr))

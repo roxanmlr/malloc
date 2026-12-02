@@ -9,10 +9,12 @@ int main(int argc, char **argv) {
   }
   int max = atoi(argv[1]);
   void *tab[max] = {};
+  fprintf(stderr, "Creates a tab of %d pointers\n", max);
   int n = 0;
   for (int i = 2; i < argc; i++) {
     if (argv[i][0] == 'f') {
       int p = atoi(argv[i] + 1);
+      fprintf(stderr, "Freeing %p\n", tab[p]);
       free(tab[p]);
       continue;
     }
