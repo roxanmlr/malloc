@@ -3,3 +3,5 @@
 *.swp
 .vscode/
 *.elf
+*.so
+*_test
