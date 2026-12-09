@@ -3,6 +3,7 @@
 #define _GNU_SOURCE
 #include <pthread.h>
 #include <sys/mman.h>
+#include <stddef.h>
 #include <unistd.h>
 #include "malloc.h"
 #define P (PROT_READ | PROT_WRITE)
@@ -49,5 +50,6 @@ extern struct global_arena glob_ar;
 extern pthread_mutex_t malloc_sync;
 
 void *ft_memset(void *s, int c, size_t n);
+void *ft_memmove(void *dest, void *src, size_t n);
 int ft_printf(const char *format, ...);
 #endif

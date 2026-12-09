@@ -14,6 +14,8 @@ void show_alphabet()
 	for (int i = 0; i < 26; i++)
 		((char *)p)[i] = 'A' + i;
 	fprintf(stderr, "alphabet:%s\n", (char *)p);
+	show_alloc_mem();
+	free(p);
 }
 
 void alloc_big()
@@ -26,7 +28,23 @@ void alloc_big()
 		p[i] = i;
 	for (int i = BIG - 10; i < BIG; i++)
 		fprintf(stderr, "p[%d] = %d\n", i, p[i]);
+	show_alloc_mem();
+	free(p);
 #undef BIG
+}
+
+void grow()
+{
+//      printf("==========Grow test=====\n");
+	void *p = malloc(10);
+	show_alloc_mem();
+	p = realloc(p, 1024);
+	show_alloc_mem();
+	p = realloc(p, 8192);
+	show_alloc_mem();
+	free(p);
+	show_alloc_mem();
+//      printf("==========Grow test=====\n");
 }
 
 void multiple_malloc()
@@ -45,10 +63,9 @@ void multiple_malloc()
 
 int main(void)
 {
-	show_alphabet();
-	show_alloc_mem();
+/*	show_alphabet();
 	alloc_big();
-	show_alloc_mem();
 	multiple_malloc();
-
+	*/
+	grow();
 }

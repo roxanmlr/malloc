@@ -5,7 +5,9 @@ void free(void *p)
 	if (!p)
 		return;
 	pthread_mutex_lock(&malloc_sync);
-	struct map_arena *arena = (struct map_arena *)p - 1;
+	struct map_arena *arena =
+	    (struct map_arena *)((char *)p -
+				 offsetof(struct map_arena, mem.used_mem.data));
 	arena->mem.used_mem.head.is_used = FREE_MEM;
 	if (!glob_ar.large_first_free) {
 		glob_ar.large_first_free = arena;
