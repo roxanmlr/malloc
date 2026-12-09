@@ -22,26 +22,24 @@ static struct map_arena *new_arena(size_t size)
 	struct map_arena *arena = mmap(NULL, cap, P, M, -1, 0);
 	if (arena == MAP_FAILED)
 		return NULL;
-	ft_memset(arena, 0, sizeof(struct map_arena)); 
+	ft_memset(arena, 0, sizeof(struct map_arena));
 	arena->cap = cap;
-	arena->mem.used_mem.size = size;
+	arena->mem.used_mem.head.size = size;
 	return arena;
 }
 
 static void *malloc_large(size_t size)
 {
-	if (!glob_ar.large_zone) {
-		struct map_arena *arena = new_arena(size);
-		if (!arena)
-			return NULL;
-		glob_ar.large_zone = arena;
-		return arena->mem.used_mem.data;
-	}
-	struct map_arena *cur = glob_ar.large_zone;
-	while (!cur->next)
-		cur = cur->next;
-	cur->next = new_arena(size);
-	if (!cur->next)
+	struct map_arena *arena = new_arena(size);
+	if (!arena)
 		return NULL;
-	return (cur->next)->mem.used_mem.data;
+	if (!glob_ar.large_zone)
+		glob_ar.large_zone = arena;
+	else {
+		struct map_arena *cur = glob_ar.large_zone;
+		while (cur->next)
+			cur = cur->next;
+		cur->next = arena;
+	}
+	return arena->mem.used_mem.data;
 }

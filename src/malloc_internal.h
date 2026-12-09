@@ -6,16 +6,19 @@
 #define P (PROT_READ | PROT_WRITE)
 #define M (MAP_ANONYMOUS | MAP_PRIVATE)
 
-struct free_mem {
+struct head_mem {
 	size_t size;
 	size_t _unused;
+};
+
+struct free_mem {
+	struct head_mem head;
 	struct free_mem *pred;
 	struct free_mem *next;
 };
 
 struct used_mem {
-	size_t size;
-	size_t _unused;
+	struct head_mem head;
 	unsigned char data[];
 };
 
