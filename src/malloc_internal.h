@@ -1,6 +1,5 @@
 #ifndef MALLOC_INTERNAL_H
 #define MALLOC_INTERNAL_H
-#define _GNU_SOURCE
 #include <pthread.h>
 #include <sys/mman.h>
 #include <stddef.h>

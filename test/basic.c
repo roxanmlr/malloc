@@ -63,9 +63,8 @@ void multiple_malloc()
 
 int main(void)
 {
-/*	show_alphabet();
+	show_alphabet();
 	alloc_big();
 	multiple_malloc();
-	*/
 	grow();
 }

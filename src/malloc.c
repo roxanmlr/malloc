@@ -2,7 +2,7 @@
 
 struct global_arena glob_ar = { };
 
-pthread_mutex_t malloc_sync = PTHREAD_RECURSIVE_MUTEX_INITIALIZER_NP;
+pthread_mutex_t malloc_sync = PTHREAD_MUTEX_INITIALIZER;
 
 static void *malloc_large(size_t size);
 void *malloc(size_t size)
