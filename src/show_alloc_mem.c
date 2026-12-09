@@ -4,12 +4,14 @@ static size_t show_large_mem();
 
 void show_alloc_mem()
 {
+	pthread_mutex_lock(&malloc_sync);
 	size_t total_size = 0;
 	ft_printf("TINY : %p\n", glob_ar.tiny_zone);
 	ft_printf("SMALL : %p\n", glob_ar.small_zone);
 	ft_printf("LARGE : %p\n", glob_ar.large_zone);
 	total_size += show_large_mem();
 	ft_printf("Total : %ld bytes\n", total_size);
+	pthread_mutex_unlock(&malloc_sync);
 }
 
 static size_t show_large_mem()

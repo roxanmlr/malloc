@@ -1,7 +1,9 @@
 #ifndef MALLOC_INTERNAL_H
 #define MALLOC_INTERNAL_H
-#include <unistd.h>
+#define _GNU_SOURCE
+#include <pthread.h>
 #include <sys/mman.h>
+#include <unistd.h>
 #include "malloc.h"
 #define P (PROT_READ | PROT_WRITE)
 #define M (MAP_ANONYMOUS | MAP_PRIVATE)
@@ -44,6 +46,7 @@ struct global_arena {
 };
 
 extern struct global_arena glob_ar;
+extern pthread_mutex_t malloc_sync;
 
 void *ft_memset(void *s, int c, size_t n);
 int ft_printf(const char *format, ...);
