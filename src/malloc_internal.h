@@ -5,10 +5,12 @@
 #include "malloc.h"
 #define P (PROT_READ | PROT_WRITE)
 #define M (MAP_ANONYMOUS | MAP_PRIVATE)
+#define USED_MEM 1
+#define FREE_MEM 0
 
 struct head_mem {
 	size_t size;
-	size_t _unused;
+	size_t is_used;
 };
 
 struct free_mem {
@@ -35,10 +37,14 @@ struct map_arena {
 
 struct global_arena {
 	long page_size;
+	struct map_arena *tiny_zone;
+	struct map_arena *small_zone;
 	struct map_arena *large_zone;
+	struct map_arena *large_first_free;
 };
 
 extern struct global_arena glob_ar;
 
 void *ft_memset(void *s, int c, size_t n);
+int ft_printf(const char *format, ...);
 #endif

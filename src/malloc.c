@@ -14,19 +14,7 @@ void *malloc(size_t size)
 	return malloc_large(size);
 }
 
-static struct map_arena *new_arena(size_t size)
-{
-	size_t cap = sizeof(struct map_arena) + size;
-	if (cap % glob_ar.page_size)
-		cap = (cap / glob_ar.page_size + 1) * glob_ar.page_size;
-	struct map_arena *arena = mmap(NULL, cap, P, M, -1, 0);
-	if (arena == MAP_FAILED)
-		return NULL;
-	ft_memset(arena, 0, sizeof(struct map_arena));
-	arena->cap = cap;
-	arena->mem.used_mem.head.size = size;
-	return arena;
-}
+static struct map_arena *new_arena(size_t size);
 
 static void *malloc_large(size_t size)
 {
@@ -42,4 +30,19 @@ static void *malloc_large(size_t size)
 		cur->next = arena;
 	}
 	return arena->mem.used_mem.data;
+}
+
+static struct map_arena *new_arena(size_t size)
+{
+	size_t cap = sizeof(struct map_arena) + size;
+	if (cap % glob_ar.page_size)
+		cap = (cap / glob_ar.page_size + 1) * glob_ar.page_size;
+	struct map_arena *arena = mmap(NULL, cap, P, M, -1, 0);
+	if (arena == MAP_FAILED)
+		return NULL;
+	ft_memset(arena, 0, sizeof(struct map_arena));
+	arena->cap = cap;
+	arena->mem.used_mem.head.size = size;
+	arena->mem.used_mem.head.is_used = USED_MEM;
+	return arena;
 }
