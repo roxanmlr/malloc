@@ -51,4 +51,8 @@ extern pthread_mutex_t malloc_sync;
 void *ft_memset(void *s, int c, size_t n);
 void *ft_memmove(void *dest, void *src, size_t n);
 int ft_printf(const char *format, ...);
+
+/* Malloc helpers */
+void *malloc_large(size_t size);
+struct map_arena *new_arena(size_t size);
 #endif

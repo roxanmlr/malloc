@@ -6,7 +6,7 @@ LINK_NAME := libft_malloc.so
 LDFLAGS := -Wall -Werror -Wextra -shared -fPIC -g
 LIBFT_SOURCES := $(addprefix libft/ft_, atoi.c bzero.c isdigit.c memset.c memmove.c putchar_fd.c putnbr_fd.c putstr_fd.c strchr.c strlen.c  )
 FT_PRINTF_SOURCES := $(wildcard ft_printf/*.c) 
-SOURCES := $(addprefix src/,free.c malloc.c realloc.c show_alloc_mem.c) $(FT_PRINTF_SOURCES) $(LIBFT_SOURCES)
+SOURCES := $(addprefix src/,free.c malloc.c realloc.c show_alloc_mem.c malloc_large.c) $(FT_PRINTF_SOURCES) $(LIBFT_SOURCES)
 HEADERS := $(addprefix src/,malloc.h malloc_internal.h)
 
 all: $(LINK_NAME)
