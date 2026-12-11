@@ -27,4 +27,4 @@ suppr:
 	rm -f *_test
 .PHONY: f
 f:
-	indent -linux src/*.c src/*.h test/*.c
+	indent -linux src/*.c src/*.h test/*.c && find -name '*~' -delete
