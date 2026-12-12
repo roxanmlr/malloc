@@ -21,6 +21,12 @@ fclean: clean
 re: fclean all
 .PHONY: all clean fclean re
 
+test%.elf:test/test%.c
+	$(CC) $^ -g -I src/ -L . -l ft_malloc -Wl,-rpath,. -fpic -o $@
+
+t_clean:
+	rm -f test*.elf
+
 basic_test: test/basic.c | $(LINK_NAME)
 	$(CC) $^  -g -L . -l ft_malloc -Wl,-rpath,. -fpic -o $@
 suppr:
