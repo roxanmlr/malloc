@@ -10,6 +10,17 @@
 #define USED_MEM 1
 #define FREE_MEM 0
 
+#ifndef TINY_MAX
+#define TINY_MAX 256
+#endif
+#ifndef SMALL_MAX
+#define SMALL_MAX 1024
+#endif
+#if TINY_MAX >= SMALL_MAX
+#error "TINY_MAX must be less than SMALL_MAX"
+#endif
+#define N_ZONES 100
+
 struct head_mem {
 	size_t size;
 	size_t is_used;
@@ -53,6 +64,9 @@ void *ft_memmove(void *dest, void *src, size_t n);
 int ft_printf(const char *format, ...);
 
 /* Malloc helpers */
+size_t max_sizeof(size_t max);
 void *malloc_large(size_t size);
 struct map_arena *new_arena(size_t size);
+void *malloc_zone(size_t size, struct map_arena **zone, size_t max);
+
 #endif

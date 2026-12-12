@@ -16,6 +16,7 @@ void show_alphabet()
 	fprintf(stderr, "alphabet:%s\n", (char *)p);
 	show_alloc_mem();
 	free(p);
+	show_alloc_mem();
 }
 
 void alloc_big()
@@ -64,7 +65,7 @@ void multiple_malloc()
 int main(void)
 {
 	show_alphabet();
-	alloc_big();
-	multiple_malloc();
-	grow();
+	//alloc_big();
+	//multiple_malloc();
+	//grow();
 }

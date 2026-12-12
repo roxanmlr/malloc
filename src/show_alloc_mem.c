@@ -1,13 +1,16 @@
 #include "malloc_internal.h"
 
 static size_t show_large_mem();
+static size_t show_zone_mem(struct map_arena *arena, size_t elmt_siz);
 
 void show_alloc_mem()
 {
 	pthread_mutex_lock(&malloc_sync);
 	size_t total_size = 0;
 	ft_printf("TINY : %p\n", glob_ar.tiny_zone);
+	total_size += show_zone_mem(glob_ar.tiny_zone, max_sizeof(TINY_MAX));
 	ft_printf("SMALL : %p\n", glob_ar.small_zone);
+	total_size += show_zone_mem(glob_ar.small_zone, max_sizeof(SMALL_MAX));
 	ft_printf("LARGE : %p\n", glob_ar.large_zone);
 	total_size += show_large_mem();
 	ft_printf("Total : %ld bytes\n", total_size);
@@ -28,4 +31,27 @@ static size_t show_large_mem()
 		cur = cur->next;
 	}
 	return total_size;
+}
+
+static size_t show_zone_mem(struct map_arena *arena, size_t elmt_siz)
+{
+	if (!arena)
+		return 0;
+	size_t siz = 0;
+	while (1) {
+		union mem *slot = &(arena->mem);
+		for (int i = 0; i < N_ZONES; i++) {
+			if (slot->free_mem.head.is_used != FREE_MEM) {
+				char *d = (char *)(slot->used_mem.data);
+				size_t s = slot->used_mem.head.size;
+				siz += s;
+				ft_printf("%p - %p : %ld bytes\n", d, d + s, s);
+			}
+			slot = (union mem *)((char *)slot + elmt_siz);
+		}
+		if (!arena->next)
+			break;
+		arena = arena->next;
+	}
+	return siz;
 }

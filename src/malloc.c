@@ -14,7 +14,22 @@ void *malloc(size_t size)
 			return NULL;
 		}
 	}
-	void *ret = malloc_large(size);
+	void *ret = NULL;
+	if (size <= TINY_MAX)
+		ret = malloc_zone(size, &(glob_ar.tiny_zone), max_sizeof(TINY_MAX));
+	else if (size <= SMALL_MAX)
+		ret = malloc_zone(size, &(glob_ar.small_zone), max_sizeof(SMALL_MAX));
+	else
+		ret = malloc_large(size);
 	pthread_mutex_unlock(&malloc_sync);
 	return ret;
+}
+
+size_t max_sizeof(size_t max){
+	size_t elmt_siz = max;
+	if (elmt_siz % sizeof(union mem))
+		elmt_siz =
+		    (elmt_siz / sizeof(union mem) + 1) * sizeof(union mem);
+	elmt_siz += sizeof(union mem);
+	return elmt_siz;
 }
