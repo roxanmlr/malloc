@@ -34,9 +34,26 @@ void alloc_small()
 	fprintf(stderr, "MSG End alloc\n");
 }
 
+void alloc_large()
+{
+	fprintf(stderr, "MSG First alloc\n");
+	alloc_free_one_zone(100000, SMALL_MAX + 1);
+	fprintf(stderr, "MSG Second alloc\n");
+	alloc_free_one_zone(100000, SMALL_MAX + 1);
+	fprintf(stderr, "MSG End alloc\n");
+}
+
 int main(void)
 {
+	fprintf(stderr, "MSG START MAIN\n");
 	srand(time(NULL));
+	fprintf(stderr, "MSG START ALLOC TINY\n");
 	alloc_tiny();
+	fprintf(stderr, "MSG END ALLOC TINY\n");
+	fprintf(stderr, "MSG START ALLOC SMALL\n");
 	alloc_small();
+	fprintf(stderr, "MSG END ALLOC SMALL\n");
+	fprintf(stderr, "MSG START ALLOC LARGE\n");
+	alloc_large();
+	fprintf(stderr, "MSG END ALLOC LARGE\n");
 }

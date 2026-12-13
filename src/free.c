@@ -11,6 +11,7 @@ void free(void *p)
 	    (struct free_mem *)((char *)p - offsetof(struct free_mem, pred));
 	if (f_mem->head.size > SMALL_MAX) {
 		free_large(p);
+		pthread_mutex_unlock(&malloc_sync);
 		return;
 	}
 	f_mem->head.is_used = FREE_MEM;
