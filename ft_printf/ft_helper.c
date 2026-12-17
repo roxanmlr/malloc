@@ -10,18 +10,40 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "ft_helper.h"
+#include "ft_printf.h"
 
-int	ft_print_n(char c, int n)
+void	ft_out_write(t_out *out, const char *buf, size_t n)
+{
+	ssize_t	written;
+
+	while (n > 0 && !out->error)
+	{
+		written = write(out->fd, buf, n);
+		if (written <= 0)
+			out->error = 1;
+		else
+		{
+			buf += written;
+			n -= written;
+		}
+	}
+}
+
+void	ft_out_str(t_out *out, const char *s)
+{
+	ft_out_write(out, s, ft_strlen(s));
+}
+
+int	ft_print_n_fd(t_out *out, char c, int n)
 {
 	int	d;
 
 	d = n;
 	if (n <= 0)
 		return (0);
-	while (n)
+	while (n && !out->error)
 	{
-		write(1, &c, 1);
+		ft_out_write(out, &c, 1);
 		n--;
 	}
 	return (d);

@@ -1,10 +1,10 @@
-LIBFT_DIR	=	./libft
+LIBFT_DIR	=	../libft
 LIBFT		=	$(LIBFT_DIR)/libft.a
 CC			=	cc
 CFLAGS		=	-Wall -Wextra -Werror
 DFLAGS		=	
 NAME		=	libftprintf.a
-HEADERS		=	ft_helper.h ft_printf.h ft_utils.h
+HEADERS		=	ft_printf.h ft_utils.h
 SOURCES		=	ft_flags.c ft_helper.c ft_printf.c ft_print_val.c ft_print_with_flags.c ft_utils.c ft_val_len.c
 OBJECTS		=	$(patsubst %.c,%.o,$(SOURCES))
 

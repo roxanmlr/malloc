@@ -20,4 +20,5 @@
 # include "ft_utils.h"
 
 int	ft_printf(const char *s, ...);
+int	ft_printf_fd(int fd, const char *s, ...);
 #endif

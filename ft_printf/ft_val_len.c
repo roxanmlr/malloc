@@ -12,13 +12,13 @@
 
 #include "ft_printf.h"
 
-size_t	ft_signed_int_len(int dec)
+size_t	ft_signed_int_len(long long dec)
 {
-	long	d;
-	size_t	res;
+	unsigned long long	d;
+	size_t				res;
 
-	d = (long)dec;
-	if (d < 0)
+	d = dec;
+	if (dec < 0)
 		d = -d;
 	if (d == 0)
 		return (1);
@@ -31,10 +31,10 @@ size_t	ft_signed_int_len(int dec)
 	return (res);
 }
 
-size_t	ft_unsigned_int_len(uintptr_t dec, char conv)
+size_t	ft_unsigned_int_len(unsigned long long dec, char conv)
 {
-	uintptr_t	d;
-	size_t		res;
+	unsigned long long	d;
+	size_t				res;
 
 	d = dec;
 	if (d == 0)
@@ -62,11 +62,4 @@ size_t	ft_string_len(const char *s, t_format *p_f)
 	else if (s != NULL && p_f->precision > 0)
 		return (p_f->precision);
 	return (0);
-}
-
-size_t	ft_ptr_len(uintptr_t p)
-{
-	if (p == 0)
-		return (ft_strlen("(nil)"));
-	return (ft_strlen("Ox") + ft_unsigned_int_len(p, 'x'));
 }

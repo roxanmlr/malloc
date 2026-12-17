@@ -36,7 +36,7 @@ int	ft_put_flag(t_format *t, char c)
 {
 	int	i;
 
-	if (ft_strchr("-0.# +", c) == NULL)
+	if (c == '\0' || ft_strchr("-0.# +", c) == NULL)
 		return (0);
 	if (ft_has_flag(t, c))
 		return (-1);
