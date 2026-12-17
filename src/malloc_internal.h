@@ -5,6 +5,9 @@
 #include <stddef.h>
 #include <unistd.h>
 #include "malloc.h"
+#ifndef STDERR_FILE_NO
+#define STDERR_FILE_NO 2
+#endif
 #define P (PROT_READ | PROT_WRITE)
 #define M (MAP_ANONYMOUS | MAP_PRIVATE)
 #define USED_MEM 1
@@ -61,7 +64,7 @@ extern pthread_mutex_t malloc_sync;
 
 void *ft_memset(void *s, int c, size_t n);
 void *ft_memmove(void *dest, void *src, size_t n);
-int ft_printf(const char *format, ...);
+int ft_printf_fd(int fd, const char *format, ...);
 
 /* Malloc helpers */
 size_t max_sizeof(size_t max);
